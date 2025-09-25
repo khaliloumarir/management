@@ -3,7 +3,6 @@ package com.warehouse.management.service;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import com.warehouse.management.DTO.SubRackCreateRequest;

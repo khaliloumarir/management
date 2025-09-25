@@ -3,7 +3,6 @@ package com.warehouse.management.entity;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.warehouse.management.validators.StringObject;
 
 import jakarta.persistence.CascadeType;

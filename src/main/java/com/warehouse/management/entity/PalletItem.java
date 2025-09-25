@@ -46,7 +46,7 @@ public class PalletItem extends BaseEntity {
     private int singleCount;
 
     @NonNull
-    @Column(name="experirationDate",nullable = false,updatable = true)
-    private LocalDate experirationDate;
+    @Column(name="experiationDate",nullable = false,updatable = true)
+    private LocalDate experiationDate;
     
 }

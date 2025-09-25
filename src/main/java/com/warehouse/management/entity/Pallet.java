@@ -2,6 +2,8 @@ package com.warehouse.management.entity;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -51,6 +53,7 @@ public class Pallet extends BaseEntity {
 
     
     @OneToMany(mappedBy = "pallet",cascade = CascadeType.ALL)
+    @JsonIgnore
     private List<PalletItem> palletItems;
 
     public void changeStatus(PalletStatus newStatus){

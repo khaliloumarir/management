@@ -13,7 +13,6 @@ public class StringValidator implements ConstraintValidator<StringObject,String>
     @Override
     public boolean isValid(String name,ConstraintValidatorContext context){
         if(name==null) return true;
-
         
         String sanitized=POLICY.sanitize(name);
 
