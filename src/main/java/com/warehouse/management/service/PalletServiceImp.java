@@ -10,7 +10,7 @@ import com.warehouse.management.DTO.PalletUpdateRequest;
 import com.warehouse.management.entity.Pallet;
 import com.warehouse.management.entity.SubRack;
 import com.warehouse.management.entity.Pallet.PalletStatus;
-import com.warehouse.management.exception.PalletNotFoundException;
+import com.warehouse.management.exception.EntityNotFoundException;
 import com.warehouse.management.repository.PalletRepository;
 import com.warehouse.management.repository.SubRackRepository;
 
@@ -102,7 +102,7 @@ public class PalletServiceImp implements PalletService {
         if (entity.isPresent())
             return entity.get();
         else
-            throw new PalletNotFoundException(id);
+            throw new EntityNotFoundException(id,Pallet.class);
     }
 
 }

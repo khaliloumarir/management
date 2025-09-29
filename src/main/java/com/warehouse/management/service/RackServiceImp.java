@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import com.warehouse.management.DTO.RackUpdateRequest;
 import com.warehouse.management.entity.Rack;
 import com.warehouse.management.entity.SubRack;
-import com.warehouse.management.exception.RackNotFoundException;
+import com.warehouse.management.exception.EntityNotFoundException;
 import com.warehouse.management.repository.RackRepository;
 
 import lombok.AllArgsConstructor;
@@ -60,7 +60,7 @@ public class RackServiceImp implements RackService {
 
     static Rack unwrapRack(Optional<Rack> entity,Long id){
         if(entity.isPresent()) return entity.get();
-        else throw new RackNotFoundException(id);
+        else throw new EntityNotFoundException(id,Rack.class);
     }
     
 

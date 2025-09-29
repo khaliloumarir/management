@@ -10,7 +10,7 @@ import com.warehouse.management.DTO.SubRackUpdateRequest;
 import com.warehouse.management.entity.Pallet;
 import com.warehouse.management.entity.Rack;
 import com.warehouse.management.entity.SubRack;
-import com.warehouse.management.exception.SubRackNotFoundException;
+import com.warehouse.management.exception.EntityNotFoundException;
 import com.warehouse.management.repository.RackRepository;
 import com.warehouse.management.repository.SubRackRepository;
 
@@ -70,7 +70,7 @@ public class SubRackServiceImp implements SubRackService {
         if (entity.isPresent())
             return entity.get();
         else
-            throw new SubRackNotFoundException(id);
+            throw new EntityNotFoundException(id,SubRack.class);
     }
 
     @Override

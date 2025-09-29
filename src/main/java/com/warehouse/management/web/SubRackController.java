@@ -18,7 +18,7 @@ import com.warehouse.management.DTO.SubRackCreateRequest;
 import com.warehouse.management.DTO.SubRackUpdateRequest;
 import com.warehouse.management.entity.Pallet;
 import com.warehouse.management.entity.SubRack;
-import com.warehouse.management.exception.SubRackNotFoundException;
+import com.warehouse.management.exception.EntityNotFoundException;
 import com.warehouse.management.service.SubRackService;
 
 import lombok.AllArgsConstructor;
@@ -61,8 +61,8 @@ public class SubRackController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    @ExceptionHandler(SubRackNotFoundException.class)
-    public ResponseEntity<String> handleSubRackException(SubRackNotFoundException exception) {
+    @ExceptionHandler(EntityNotFoundException.class)
+    public ResponseEntity<String> handleSubRackException(EntityNotFoundException exception) {
         return new ResponseEntity<>(exception.getMessage(), HttpStatus.NOT_FOUND);
     }
 

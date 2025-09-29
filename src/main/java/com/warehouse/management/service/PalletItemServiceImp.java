@@ -10,7 +10,7 @@ import com.warehouse.management.DTO.PalletItemCreateRequest;
 import com.warehouse.management.entity.Pallet;
 import com.warehouse.management.entity.PalletItem;
 import com.warehouse.management.entity.Product;
-import com.warehouse.management.exception.PalletItemNotFoundException;
+import com.warehouse.management.exception.EntityNotFoundException;
 import com.warehouse.management.repository.PalletItemRepository;
 import com.warehouse.management.repository.PalletRepository;
 import com.warehouse.management.repository.ProductRepository;
@@ -108,7 +108,7 @@ public class PalletItemServiceImp implements PalletItemService {
 
     static PalletItem unwrapPalletItem(Optional<PalletItem> entity, Long id){
         if(entity.isPresent()) return entity.get();
-        throw new PalletItemNotFoundException(id);
+        throw new EntityNotFoundException(id,PalletItem.class);
     }
     
 }

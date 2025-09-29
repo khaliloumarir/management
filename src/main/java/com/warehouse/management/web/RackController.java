@@ -19,7 +19,7 @@ import com.warehouse.management.DTO.RackCreateRequest;
 import com.warehouse.management.DTO.RackUpdateRequest;
 import com.warehouse.management.entity.Rack;
 import com.warehouse.management.entity.SubRack;
-import com.warehouse.management.exception.RackNotFoundException;
+import com.warehouse.management.exception.EntityNotFoundException;
 import com.warehouse.management.service.RackService;
 
 import jakarta.validation.Valid;
@@ -64,8 +64,8 @@ public class RackController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    @ExceptionHandler(RackNotFoundException.class)
-    public ResponseEntity<String> handleRackNotFound(RackNotFoundException exception){
+    @ExceptionHandler(EntityNotFoundException.class)
+    public ResponseEntity<String> handleRackNotFound(EntityNotFoundException exception){
         return new ResponseEntity<>(exception.getMessage(),HttpStatus.NOT_FOUND);
     }
 

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.warehouse.management.DTO.ProductCreateRequest;
 import com.warehouse.management.entity.Product;
-import com.warehouse.management.exception.ProductNotFoundException;
+import com.warehouse.management.exception.EntityNotFoundException;
 import com.warehouse.management.mapper.ProductMapper;
 import com.warehouse.management.repository.ProductRepository;
 
@@ -52,6 +52,6 @@ public class ProductServiceImp implements ProductService {
     static Product unwrapProduct(Optional<Product> entity, Long id) {
         if (entity.isPresent())
             return entity.get();
-        throw new ProductNotFoundException(id);
+        throw new EntityNotFoundException(id,Product.class);
     }
 }
